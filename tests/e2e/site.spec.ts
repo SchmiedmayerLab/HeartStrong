@@ -162,15 +162,17 @@ test("links between pages keep the scroll position and the page scripts", async 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(route("/hf-basics/"));
   await page.evaluate(() => {
-    (window as Window & { loadedOnce?: boolean }).loadedOnce = true;
+    const state = window as Window & {
+      loadedOnce?: boolean;
+      clickPosition?: number;
+    };
+    state.loadedOnce = true;
+    // The click itself can scroll the page further.
+    addEventListener("click", () => (state.clickPosition ??= scrollY), true);
   });
   const next = page.locator(
     `.page-navigator a[href="${route("/goal-setting")}"]`,
   );
-  await next.scrollIntoViewIfNeeded();
-  const scrollPosition = await page.evaluate(() => scrollY);
-  expect(scrollPosition).toBeGreaterThan(0);
-
   await next.click();
   await expect(page).toHaveURL(/\/goal-setting\/?$/);
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
@@ -180,6 +182,10 @@ test("links between pages keep the scroll position and the page scripts", async 
       () => (window as Window & { loadedOnce?: boolean }).loadedOnce,
     ),
   ).toBe(true);
+  const scrollPosition = await page.evaluate(
+    () => (window as Window & { clickPosition?: number }).clickPosition ?? 0,
+  );
+  expect(scrollPosition).toBeGreaterThan(0);
   await page.locator("[data-priority-choice]").first().click();
   await page.locator("[data-next]").click();
   await expect(page.locator("#barrier")).toBeVisible();
