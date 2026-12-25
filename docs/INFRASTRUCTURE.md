@@ -10,7 +10,7 @@ proposing changes. Repository-subpath checks exercise a separate build.
 ESLint and Prettier use `@schmiedmayerlab/grove-configurations`. Keep local
 rule exceptions in `eslint.config.mjs` together with their reason.
 
-Weekly version updates are grouped across npm and GitHub Actions. Security
+Monthly version updates are grouped across npm and GitHub Actions. Security
 updates have their own groups; TypeScript remains below 6.1 until peer support
 is available. Review release dates and peer requirements before upgrading.
 
