@@ -49,29 +49,29 @@
   "license": "MIT",
   "type": "module",
   "dependencies": {
-    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.0",
-    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
-    "astro": "^7.4.7"
+    "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "astro": "^7.5.2"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
-    "@astrojs/sitemap": "^3.7.4",
-    "@types/node": "^26.6.6",
-    "@vitest/coverage-v8": "^5.1.0",
+    "@astrojs/sitemap": "^3.7.8",
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^10.17.0",
-    "eslint-plugin-astro": "^3.2.1",
-    "globals": "^17.14.0",
-    "prettier": "^3.9.10",
+    "eslint-plugin-astro": "^3.2.3",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
     "typescript": "6.0.3",
-    "vitest": "^5.1.0",
+    "vitest": "^5.1.2",
     "@schmiedmayerlab/grove-configurations": "^0.1.2",
-    "@playwright/test": "^1.65.0",
-    "@axe-core/playwright": "^4.14.0",
+    "@playwright/test": "^1.66.1",
+    "@axe-core/playwright": "^4.14.1",
     "parse5": "^8.1.1",
-    "markdown-it": "^15.0.3",
+    "markdown-it": "^15.1.0",
     "github-slugger": "^2.0.0",
-    "markdownlint-cli2": "^0.24.2"
+    "markdownlint-cli2": "^0.25.0"
   },
   "//overrides": [
     "katex: micromark-extension-math 3.1.0 requires ^0.16.0, which has open advisories. Remove once it accepts katex 0.18.2 or newer.",

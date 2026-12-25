@@ -155,3 +155,52 @@ test("printable pages retain their print controls", async ({ page }) => {
     await page.emulateMedia({ media: "screen" });
   }
 });
+
+test("links between pages keep the scroll position and the page scripts", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(route("/hf-basics/"));
+  await page.evaluate(() => {
+    const state = window as Window & {
+      loadedOnce?: boolean;
+      clickPosition?: number;
+    };
+    state.loadedOnce = true;
+    // The click itself can scroll the page further.
+    addEventListener("click", () => (state.clickPosition ??= scrollY), true);
+  });
+  const next = page.locator(
+    `.page-navigator a[href="${route("/goal-setting")}"]`,
+  );
+  await next.click();
+  await expect(page).toHaveURL(/\/goal-setting\/?$/);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+  // The window survives, so the router replaced the page without a full load.
+  expect(
+    await page.evaluate(
+      () => (window as Window & { loadedOnce?: boolean }).loadedOnce,
+    ),
+  ).toBe(true);
+  const scrollPosition = await page.evaluate(
+    () => (window as Window & { clickPosition?: number }).clickPosition ?? 0,
+  );
+  expect(scrollPosition).toBeGreaterThan(0);
+  await page.locator("[data-priority-choice]").first().click();
+  await page.locator("[data-next]").click();
+  await expect(page.locator("#barrier")).toBeVisible();
+
+  await page.goBack();
+  await expect(page).toHaveURL(/\/hf-basics\/$/);
+  await expect
+    .poll(() =>
+      page.evaluate((position) => Math.abs(scrollY - position), scrollPosition),
+    )
+    // The page height can differ slightly. The link has to be in view again.
+    .toBeLessThan(200);
+
+  await page.goForward();
+  await expect(page).toHaveURL(/\/goal-setting\/?$/);
+  await page.reload();
+  await expect(page.locator("[data-priority-choice]").first()).toBeVisible();
+});
