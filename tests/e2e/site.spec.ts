@@ -165,14 +165,14 @@ test("links between pages keep the scroll position and the page scripts", async 
     (window as Window & { loadedOnce?: boolean }).loadedOnce = true;
   });
   const next = page.locator(
-    `.page-navigator a[href="${route("/goal-setting/")}"]`,
+    `.page-navigator a[href="${route("/goal-setting")}"]`,
   );
   await next.scrollIntoViewIfNeeded();
   const scrollPosition = await page.evaluate(() => scrollY);
   expect(scrollPosition).toBeGreaterThan(0);
 
   await next.click();
-  await expect(page).toHaveURL(/\/goal-setting\/$/);
+  await expect(page).toHaveURL(/\/goal-setting\/?$/);
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
   // The window survives, so the router replaced the page without a full load.
   expect(
@@ -193,7 +193,7 @@ test("links between pages keep the scroll position and the page scripts", async 
     .toBeLessThanOrEqual(2);
 
   await page.goForward();
-  await expect(page).toHaveURL(/\/goal-setting\/$/);
+  await expect(page).toHaveURL(/\/goal-setting\/?$/);
   await page.reload();
   await expect(page.locator("[data-priority-choice]").first()).toBeVisible();
 });
