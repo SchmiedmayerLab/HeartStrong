@@ -51,7 +51,7 @@
   "dependencies": {
     "@fontsource-variable/atkinson-hyperlegible-next": "^5.3.1",
     "@fontsource-variable/bricolage-grotesque": "^5.3.2",
-    "astro": "^7.5.2"
+    "astro": "^7.5.3"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
@@ -60,7 +60,7 @@
     "@vitest/coverage-v8": "^5.1.2",
     "eslint": "^10.17.0",
     "eslint-plugin-astro": "^3.2.3",
-    "globals": "^17.15.0",
+    "globals": "^17.15.1",
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
     "typescript": "6.0.3",
@@ -69,7 +69,7 @@
     "@playwright/test": "^1.66.1",
     "@axe-core/playwright": "^4.14.1",
     "parse5": "^8.1.1",
-    "markdown-it": "^15.1.0",
+    "markdown-it": "^15.2.1",
     "github-slugger": "^2.0.0",
     "markdownlint-cli2": "^0.25.0"
   },
